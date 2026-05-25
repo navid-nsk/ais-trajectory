@@ -1,0 +1,178 @@
+# =========================================================================
+# .gitignore for the Arctic ship trajectory project
+# =========================================================================
+# Anything generated, downloaded, trained, or sensitive stays local.
+# Source code (.py), docs (.md), plans, scripts, configs, and the small
+# rendered figures in reports/figures/ are tracked.
+# =========================================================================
+
+# --- credentials / secrets (CRITICAL — never push) -----------------------
+.env
+.env.*
+*.key
+*.pem
+*.token
+credentials.json
+# Files with the word "token" anywhere in the name
+*token*
+*Token*
+*TOKEN*
+# Earthdata Login token files
+earth*data*token*
+earthdata*token*
+
+# --- raw input data ------------------------------------------------------
+# Spire S-AIS zips (~50 GB), the Adrian-processed gdb, the static CSV, etc.
+S-AIS Data (SPIRE)/
+S-AIS Data (SPIRE).zip
+
+# Literature PDFs Sawada shared
+Fw__New_papers/
+Fw__Review_paper_on_AIS_transformer/
+
+# Style reference PDF (large, project-local only)
+example_figure.pdf
+*.md
+
+# --- everything we extracted / processed (regenerable) -------------------
+data/
+# Re-include nothing inside data/ unless explicitly listed below
+
+# --- training outputs (regenerable from code + data) ---------------------
+runs/
+tmp/
+
+# --- Optuna SQLite studies (training output) -----------------------------
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+
+# --- model artifacts -----------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# --- large data formats anywhere in the tree -----------------------------
+*.parquet
+*.nc
+*.nc4
+*.npz
+*.npy
+*.zarr/
+*.zarr.zip
+*.h5
+*.hdf5
+*.tif
+*.tiff
+
+# --- compressed archives (the raw zips + any zip backups) ----------------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+
+# --- but DO ship the small rendered figures + summaries in reports/ ------
+# Allow PNG/PDF/MD in reports/, deny everything else there
+!reports/
+!reports/**/*.png
+!reports/**/*.pdf
+!reports/**/*.svg
+
+# Also explicitly keep the figure-generation scripts
+!arctic_ais/figures/
+!arctic_ais/figures/**/*.py
+
+# --- Python bytecode + caches --------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- build / packaging ---------------------------------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.installed.cfg
+*.egg
+
+# --- virtual envs --------------------------------------------------------
+.venv/
+venv/
+env/
+.conda/
+
+# --- testing + linting caches --------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# --- Jupyter -------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+*-checkpoint.ipynb
+
+# --- IDE / editor --------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+*.sublime-project
+*.sublime-workspace
+.cursor/
+.history/
+
+# --- OS metadata ---------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- backups / partial files ---------------------------------------------
+*.bak
+*.tmp
+*.part
+*.old
+*.orig
+*~
+
+# --- logs ----------------------------------------------------------------
+*.log
+*.log.*
+logs/
+
+# --- tensorboard / wandb (if ever used) ----------------------------------
+events.out.tfevents.*
+wandb/
+mlruns/
+
+# --- profile traces (large) ----------------------------------------------
+profile_*.json
+*.prof
+
+# --- this folder gets a local zip backup (in same dir as repo) -----------
+ais-trajectory-backup-*.zip
+arctic-ships-backup-*.zip
+
+# --- claude / agent harness scratch (if any) -----------------------------
+.claude/
